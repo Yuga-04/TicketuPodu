@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f9fafb;
+}
+
+/* Utility Classes */
+.btn {
+  @apply px-4 py-2 rounded font-medium transition-colors duration-200 inline-flex items-center justify-center gap-2;
+}
+
+.btn-primary {
+  @apply bg-primary text-white hover:bg-opacity-90;
+}
+
+.btn-secondary {
+  @apply bg-secondary text-white hover:bg-opacity-90;
+}
+
+.btn-outline {
+  @apply border-2 border-primary text-primary hover:bg-primary hover:text-white;
+}
+
+.card {
+  @apply bg-white rounded-lg shadow-sm border border-border;
+}
+
+.input {
+  @apply w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent;
+}
+
+.label {
+  @apply block text-sm font-medium text-text mb-2;
+}
+
+.text-muted {
+  @apply text-gray-600;
+}
+
+.divider {
+  @apply h-px bg-border my-4;
+}
+
+/* Seat Grid */
+.seat-grid {
+  @apply grid gap-2;
+  grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+}
+
+.seat {
+  @apply w-10 h-10 rounded border-2 border-border cursor-pointer font-medium text-sm transition-all duration-150 flex items-center justify-center;
+}
+
+.seat:hover:not(.booked):not(.locked) {
+  @apply border-secondary bg-secondary bg-opacity-10;
+}
+
+.seat.available {
+  @apply bg-white border-border text-text hover:border-secondary hover:bg-secondary hover:bg-opacity-10;
+}
+
+.seat.selected {
+  @apply bg-secondary border-secondary text-white;
+}
+
+.seat.booked {
+  @apply bg-gray-300 border-gray-400 text-gray-600 cursor-not-allowed;
+}
+
+.seat.locked {
+  @apply bg-blue-200 border-blue-400 text-blue-700 cursor-not-allowed;
+}
+
+/* Loading spinner */
+.spinner {
+  @apply inline-block animate-spin;
+}
+
+/* Toast notification */
+.toast {
+  @apply fixed bottom-4 right-4 px-4 py-3 bg-white border border-border rounded-lg shadow-lg max-w-sm z-50;
+}
+
+.toast.success {
+  @apply border-l-4 border-l-green-500 bg-green-50;
+}
+
+.toast.error {
+  @apply border-l-4 border-l-red-500 bg-red-50;
+}
+
+.toast.info {
+  @apply border-l-4 border-l-blue-500 bg-blue-50;
+}
